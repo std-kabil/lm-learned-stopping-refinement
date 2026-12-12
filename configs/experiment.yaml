@@ -1,0 +1,45 @@
+seed: 42
+
+model:
+  name: "Qwen/Qwen2.5-3B-Instruct"
+  dtype: "bfloat16"
+  device: "cuda"
+  max_new_tokens: 512
+  batch_size: 4
+
+decoding:
+  initial:
+    do_sample: false
+    temperature: 1.0
+    top_p: 1.0
+  refinement:
+    do_sample: true
+    temperature: 0.3
+    top_p: 0.9
+
+refinement:
+  t_max: 4
+
+datasets:
+  test_per_dataset: 250
+  train_val_per_dataset: 500
+  val_fraction: 0.2
+
+paths:
+  cache_dir: "cache"
+  results_dir: "results"
+  checkpoints_dir: "outputs/checkpoints"
+
+mlp:
+  hidden_dims: [256, 64]
+  dropout: 0.2
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  batch_size: 128
+  max_epochs: 100
+  patience: 15
+  target_mode: "binary"
+  hidden_rep: "last"  # options: "last", "mean", "last_and_mean"
+
+evaluation:
+  num_thresholds: 50

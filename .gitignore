@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Data, models & experiment outputs
+data/*
+!data/.gitkeep
+cache/*
+!cache/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+
+# Local scratch files
+*.log
+
+# Generated plots. The reviewed copies live under docs/figures/.
+/results/*.png
